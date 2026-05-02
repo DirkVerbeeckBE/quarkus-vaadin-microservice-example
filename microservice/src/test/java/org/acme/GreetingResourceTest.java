@@ -18,4 +18,12 @@ public class GreetingResourceTest {
              .body(is("Hello  from RESTEasy Reactive"));
     }
 
+    @Test
+    public void testHelloAdminEndpoint() {
+        given()
+                .when().get("/hello-admin")
+                .then()
+                .statusCode(401);
+    }
+
 }
