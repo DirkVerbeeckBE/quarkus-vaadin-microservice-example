@@ -5,7 +5,7 @@ import com.vaadin.flow.router.BeforeEnterEvent;
 import com.vaadin.flow.router.BeforeEnterObserver;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.server.VaadinRequest;
-import com.vaadin.flow.server.auth.ViewAccessChecker;
+import com.vaadin.flow.server.auth.NavigationAccessControl;
 import jakarta.annotation.security.PermitAll;
 import org.vaadin.firitin.appframework.MenuItem;
 
@@ -30,7 +30,7 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
         var session = VaadinRequest.getCurrent().getWrappedSession();
         // ViewAccessChecker saves the original route to session
         // restore that when we are returned form OIDC server
-        Object origView = session.getAttribute(ViewAccessChecker.SESSION_STORED_REDIRECT);
+        Object origView = session.getAttribute(NavigationAccessControl.SESSION_STORED_REDIRECT);
         if(origView != null) {
             event.forwardTo(origView.toString());
         } else {
