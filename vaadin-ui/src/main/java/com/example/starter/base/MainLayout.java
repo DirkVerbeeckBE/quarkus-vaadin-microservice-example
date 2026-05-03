@@ -5,6 +5,7 @@ import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.server.auth.AccessAnnotationChecker;
+import com.vaadin.flow.server.auth.AnonymousAllowed;
 import io.quarkus.oidc.IdToken;
 import jakarta.enterprise.context.Dependent;
 import jakarta.inject.Inject;
@@ -13,6 +14,7 @@ import org.vaadin.firitin.appframework.NavigationItem;
 import org.vaadin.firitin.components.button.VButton;
 
 @Dependent
+@AnonymousAllowed
 public class MainLayout extends org.vaadin.firitin.appframework.MainLayout {
 
     VerticalLayout sessionlayout = new VerticalLayout();
