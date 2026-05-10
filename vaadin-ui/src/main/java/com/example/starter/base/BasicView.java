@@ -32,6 +32,8 @@ public class BasicView extends VerticalLayout {
     @RestClient
     RestGreetServiceClient restGreetServiceClient;
 
+    @RestClient
+    RestGreetServiceAdminClient restGreetServiceAdminClient;
 
     public BasicView(SecurityIdentity identity, @ConfigProperty(name = "quarkus.oidc.auth-server-url")
     String oicdServerUrl) {
@@ -57,8 +59,22 @@ public class BasicView extends VerticalLayout {
                 add(new Paragraph("Make sure the REST API is running! Check README!"));
             }
         });
-
         add(b);
+
+        if(identity.getRoles().contains("admin")) {
+            add(new Paragraph("You are also an admin! Call the admin REST API"));
+        } else {
+            add(new Paragraph("You are not an admin. You can't call the admin REST API"));
+        }
+        Button b2 = new Button("Greet via Admin REST API", e -> {
+            try {
+                add(new Paragraph(restGreetServiceAdminClient.hello()));
+            } catch (Exception ex) {
+                add("Error: " + ex.getMessage());
+                add(new Paragraph("Make sure the Admin REST API is running! Check README!"));
+            }
+        });
+        add(b2);
 
         if(identity.getRoles().contains("admin")) {
             add(new Paragraph("You are also an admin! You can navigate to the admin view either via sidebar or the button below."));
